@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LFG End-of-Season Crab Feast — Pick Your Date</title>
+<meta name="description" content="Live Frederick Group's end-of-season crab feast. Mark the Saturdays that work and watch the table fill up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CONFIG LIVES AT THE BOTTOM OF THIS FILE — dates + JSONBin keys
+   ============================================================ */
+
+:root{
+  --kraft:#c3a67c;
+  --kraft-deep:#a98a5f;
+  --kraft-dark:#8a6f49;
+  --shell:#f6ecda;
+  --steam:#c4441e;
+  --steam-dark:#96300f;
+  --oldbay:#e3a317;
+  --bay:#123b44;
+  --bay-soft:#2c5c66;
+  --ink:#1b1a17;
+
+  --r:14px;
+  --shadow:0 2px 0 rgba(27,26,23,.16), 0 10px 24px -14px rgba(27,26,23,.5);
+  --edge:2px solid var(--bay);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Karla, system-ui, -apple-system, sans-serif;
+  color:var(--ink);
+  background-color:var(--kraft);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(227,163,23,.22) 0 1.6px, transparent 1.7px),
+    radial-gradient(circle at 68% 42%, rgba(150,48,15,.18) 0 1.4px, transparent 1.5px),
+    radial-gradient(circle at 34% 76%, rgba(18,59,68,.14) 0 1.3px, transparent 1.4px),
+    radial-gradient(circle at 88% 88%, rgba(227,163,23,.18) 0 1.5px, transparent 1.6px),
+    linear-gradient(180deg, #cbaf87 0%, #bf9f74 100%);
+  background-size:120px 120px,160px 160px,140px 140px,180px 180px,100% 100%;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 64px}
+
+/* ---------- type ---------- */
+.display{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:.95}
+.eyebrow{
+  font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--bay);opacity:.85;margin:0 0 14px
+}
+
+/* ---------- brand lockup ---------- */
+.brandbar{
+  text-align:center;
+  padding:0 0 20px;
+  margin:0 0 8px;
+  border-bottom:2px solid var(--bay);
+}
+.brandname{
+  font-family:"Alfa Slab One",Georgia,serif;
+  font-size:clamp(19px,5.4vw,26px);
+  color:var(--bay);
+  letter-spacing:.01em;
+  line-height:1.1;
+}
+.brandsub{
+  font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--steam);margin-top:7px;
+}
+
+/* ---------- hero ---------- */
+header{padding:16px 0 8px;text-align:center;position:relative}
+h1.display{
+  font-size:clamp(38px,12vw,68px);
+  color:var(--steam);
+  margin:0;
+  text-shadow:2px 2px 0 var(--shell), 5px 5px 0 rgba(18,59,68,.18);
+}
+h1.display .line2{display:block;color:var(--bay);text-shadow:2px 2px 0 var(--shell)}
+.tagline{
+  max-width:34ch;margin:18px auto 0;font-size:16px;color:var(--bay);font-weight:600
+}
+.hero-crab{width:120px;height:96px;margin:6px auto -6px;display:block}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--shell);
+  border:var(--edge);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  padding:20px 18px;
+  margin:22px 0;
+}
+.card > h2{
+  font-family:"Alfa Slab One",Georgia,serif;font-weight:400;
+  font-size:22px;margin:0 0 4px;color:var(--bay);line-height:1.1
+}
+.card > .hint{margin:0 0 16px;font-size:14px;color:var(--bay-soft)}
+.step{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--shell);background:var(--bay);
+  padding:4px 9px;border-radius:99px;margin-bottom:10px
+}
+
+/* ---------- inputs ---------- */
+label.fld{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--bay);margin:0 0 6px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;font:inherit;font-size:16px;padding:12px 14px;
+  border:2px solid var(--kraft-deep);border-radius:10px;background:#fff;color:var(--ink)
+}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--oldbay);outline-offset:2px
+}
+.row2{display:grid;grid-template-columns:1fr 116px;gap:12px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+
+/* ---------- date picker ---------- */
+.dates{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.datecard{
+  border:2px solid var(--kraft-deep);border-radius:12px;background:#fff;
+  padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  transition:border-color .15s, background .15s
+}
+.datecard.picked-yes{border-color:var(--steam);background:#fff5f1}
+.datecard.picked-maybe{border-color:var(--oldbay);background:#fffaee}
+.datecard.picked-no{border-color:var(--kraft-deep);background:#f2ede4;opacity:.72}
+.dmeta{flex:1 1 130px;min-width:130px}
+.dday{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bay-soft)}
+.ddate{font-family:"Alfa Slab One",Georgia,serif;font-size:19px;color:var(--bay);line-height:1.2}
+.choices{display:flex;gap:6px;flex:0 0 auto}
+.choices button{
+  font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  padding:9px 11px;border-radius:9px;border:2px solid var(--kraft-deep);
+  background:#fff;color:var(--bay-soft);transition:transform .1s
+}
+.choices button:active{transform:scale(.95)}
+.choices button[aria-pressed=true][data-v=yes]{background:var(--steam);border-color:var(--steam);color:#fff}
+.choices button[aria-pressed=true][data-v=maybe]{background:var(--oldbay);border-color:var(--oldbay);color:var(--ink)}
+.choices button[aria-pressed=true][data-v=no]{background:var(--bay);border-color:var(--bay);color:var(--shell)}
+
+/* ---------- submit ---------- */
+.submit{
+  width:100%;font-family:"Alfa Slab One",Georgia,serif;font-size:20px;
+  color:var(--shell);background:var(--steam);border:2px solid var(--steam-dark);
+  border-radius:12px;padding:16px;cursor:pointer;margin-top:18px;
+  box-shadow:0 4px 0 var(--steam-dark);transition:transform .08s, box-shadow .08s
+}
+.submit:hover{background:var(--steam-dark)}
+.submit:active{transform:translateY(3px);box-shadow:0 1px 0 var(--steam-dark)}
+.submit[disabled]{opacity:.55;cursor:not-allowed}
+.msg{margin-top:12px;font-size:14px;font-weight:600;min-height:20px}
+.msg.ok{color:var(--steam-dark)}
+.msg.err{color:#8a1b1b}
+
+/* ---------- tally ---------- */
+.tally-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.livedot{
+  font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--bay-soft);
+  display:inline-flex;align-items:center;gap:6px
+}
+.livedot i{width:8px;height:8px;border-radius:50%;background:var(--steam);display:block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+.result{padding:14px 0;border-top:2px dashed var(--kraft-deep)}
+.result:first-of-type{border-top:none}
+.result.leader{position:relative}
+.rtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rdate{font-family:"Alfa Slab One",Georgia,serif;font-size:17px;color:var(--bay)}
+.leadtag{
+  font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--oldbay);color:var(--ink);padding:3px 8px;border-radius:99px;margin-left:8px;
+  white-space:nowrap
+}
+.rcount{font-family:"Alfa Slab One",Georgia,serif;font-size:17px;color:var(--steam);white-space:nowrap}
+.rcount small{font-family:Karla,sans-serif;font-weight:600;font-size:12px;color:var(--bay-soft);margin-left:4px}
+.crabline{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;min-height:26px;align-items:center}
+.crabline svg{width:26px;height:21px;display:block}
+.crabline .empty{font-size:13px;color:var(--bay-soft);font-style:italic}
+.rnames{margin-top:6px;font-size:13px;color:var(--bay-soft)}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:2px solid var(--kraft-deep);font-size:12px;font-weight:700;color:var(--bay-soft);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:22px;height:18px}
+
+/* ---------- roster ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{
+  background:var(--bay);color:var(--shell);font-size:13px;font-weight:700;
+  padding:6px 12px;border-radius:99px
+}
+.chip b{color:var(--oldbay);font-weight:800}
+.headcount{font-family:"Alfa Slab One",Georgia,serif;font-size:15px;color:var(--steam-dark);margin-top:14px}
+
+/* ---------- details ---------- */
+.details dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
+.details dt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--bay-soft);padding-top:3px}
+.details dd{margin:0;font-weight:600;color:var(--ink)}
+
+footer{text-align:center;margin-top:34px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bay);opacity:.8;line-height:1.9}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="brandbar">
+      <div class="brandname">Live Frederick Group</div>
+      <div class="brandsub">Powered by PLACE</div>
+    </div>
+    <svg class="hero-crab" viewBox="0 0 100 80" aria-hidden="true">
+      <use href="#crab-solid"/>
+    </svg>
+    <h1 class="display">End-of-Season<span class="line2">Crab Feast</span></h1>
+    <p class="tagline">Bushels, mallets, and zero talk about pending contracts. Mark every weekend day you could make it.</p>
+  </header>
+
+  <!-- STEP 1 + 2 -->
+  <section class="card">
+    <span class="step">Step 1</span>
+    <h2>Who's picking?</h2>
+    <p class="hint">Use the same name if you come back to change your answer.</p>
+    <div class="row2">
+      <div>
+        <label class="fld" for="name">Your name</label>
+        <input type="text" id="name" autocomplete="name" placeholder="First and last">
+      </div>
+      <div>
+        <label class="fld" for="guests">Bringing</label>
+        <select id="guests">
+          <option value="0">Just me</option>
+          <option value="1">+1</option>
+          <option value="2">+2</option>
+          <option value="3">+3</option>
+          <option value="4">+4</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="height:22px"></div>
+
+    <span class="step">Step 2</span>
+    <h2>Mark every date</h2>
+    <p class="hint">Ten options across five weekends. The more you mark, the faster we lock a date.</p>
+    <div class="dates" id="dates"></div>
+
+    <button class="submit" id="submit">Post my picks</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- LIVE TALLY -->
+  <section class="card">
+    <div class="tally-head">
+      <h2 style="margin:0">The table so far</h2>
+      <span class="livedot"><i></i> Updating live</span>
+    </div>
+    <p class="hint" id="tallyhint">Loading picks&hellip;</p>
+    <div id="results"></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 100 80" aria-hidden="true"><use href="#crab-solid"/></svg> I'm in</span>
+      <span><svg viewBox="0 0 100 80" aria-hidden="true"><use href="#crab-outline"/></svg> Could work</span>
+    </div>
+  </section>
+
+  <!-- ROSTER -->
+  <section class="card">
+    <h2>Who's answered</h2>
+    <p class="hint">Chase down anyone missing.</p>
+    <div class="chips" id="chips"></div>
+    <p class="headcount" id="headcount"></p>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="card details">
+    <h2>The particulars</h2>
+    <p class="hint">Locked in once we've got a date.</p>
+    <dl>
+      <dt>Where</dt><dd>Cory's or Drew's house &mdash; address goes out with the final invite</dd>
+      <dt>When</dt><dd>Winning day, 2:00pm until the crabs run out</dd>
+      <dt>We handle</dt><dd>Bushels, Old Bay, mallets, paper, coolers, ice</dd>
+      <dt>You handle</dt><dd>A side or a drink of choice</dd>
+      <dt>Rain</dt><dd>No covered deck &mdash; here's hoping it stays dry</dd>
+    </dl>
+  </section>
+
+  <footer>
+    Live Frederick Group<br>Powered by PLACE
+  </footer>
+</div>
+
+<!-- crab sprites -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="crab-shape">
+      <path d="M22 34 C10 28 8 20 12 14 C16 8 26 10 28 18" />
+      <path d="M78 34 C90 28 92 20 88 14 C84 8 74 10 72 18" />
+      <path d="M12 14 C8 18 10 24 16 24" />
+      <path d="M88 14 C92 18 90 24 84 24" />
+      <path d="M24 46 L8 52 M26 54 L12 64 M30 60 L20 72" />
+      <path d="M76 46 L92 52 M74 54 L88 64 M70 60 L80 72" />
+      <ellipse cx="50" cy="47" rx="27" ry="18" />
+      <path d="M40 33 L38 24 M60 33 L62 24" />
+      <circle cx="38" cy="21" r="4" />
+      <circle cx="62" cy="21" r="4" />
+    </g>
+    <g id="crab-solid" fill="none" stroke="#c4441e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#crab-shape" />
+      <ellipse cx="50" cy="47" rx="27" ry="18" fill="#c4441e" />
+      <circle cx="38" cy="21" r="4" fill="#c4441e" />
+      <circle cx="62" cy="21" r="4" fill="#c4441e" />
+      <path d="M40 44 h20" stroke="#f6ecda" stroke-width="4" />
+      <path d="M43 53 h14" stroke="#f6ecda" stroke-width="4" />
+    </g>
+    <g id="crab-outline" fill="none" stroke="#b08427" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+      <use href="#crab-shape" />
+    </g>
+  </defs>
+</svg>
+
+<script>
+/* =====================================================================
+   1. THE DATES — edit this list and nothing else changes.
+   ===================================================================== */
+const DATES = [
+  { id:"aug29", day:"Saturday", label:"August 29"    },
+  { id:"aug30", day:"Sunday",   label:"August 30"    },
+  { id:"sep05", day:"Saturday", label:"September 5"  },
+  { id:"sep06", day:"Sunday",   label:"September 6"  },
+  { id:"sep12", day:"Saturday", label:"September 12" },
+  { id:"sep13", day:"Sunday",   label:"September 13" },
+  { id:"sep19", day:"Saturday", label:"September 19" },
+  { id:"sep20", day:"Sunday",   label:"September 20" },
+  { id:"sep26", day:"Saturday", label:"September 26" },
+  { id:"sep27", day:"Sunday",   label:"September 27" }
+];
+
+/* =====================================================================
+   2. SHARED RESULTS — paste your JSONBin bin ID and ACCESS key here.
+      Leave BIN_ID empty and the page runs in preview mode
+      (votes show up for you, but nothing is saved or shared).
+   ===================================================================== */
+const BIN_ID     = "";   // e.g. "66f0a1b2ac...."
+const ACCESS_KEY = "";   // JSONBin Access Key with read+write on THIS bin only
+const API = "https://api.jsonbin.io/v3/b/" + BIN_ID;
+const LIVE = Boolean(BIN_ID && ACCESS_KEY);
+
+/* ===================================================================== */
+
+let votes = {};            // { "cory wilson": {name, guests, picks:{sep12:"yes"}, at} }
+let myPicks = {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const crab = kind => '<svg viewBox="0 0 100 80"><use href="#crab-' + kind + '"/></svg>';
+
+/* ---------- render the picker ---------- */
+function buildPicker(){
+  $("#dates").innerHTML = DATES.map(d => `
+    <div class="datecard" id="dc-${d.id}">
+      <div class="dmeta">
+        <div class="dday">${d.day}</div>
+        <div class="ddate">${d.label}</div>
+      </div>
+      <div class="choices" role="group" aria-label="${d.day} ${d.label}">
+        <button type="button" data-d="${d.id}" data-v="yes"   aria-pressed="false">I'm in</button>
+        <button type="button" data-d="${d.id}" data-v="maybe" aria-pressed="false">Maybe</button>
+        <button type="button" data-d="${d.id}" data-v="no"    aria-pressed="false">Can't</button>
+      </div>
+    </div>`).join("");
+
+  $("#dates").addEventListener("click", e => {
+    const b = e.target.closest("button[data-d]");
+    if(!b) return;
+    const { d, v } = b.dataset;
+    myPicks[d] = (myPicks[d] === v) ? null : v;
+    paintPicker();
+  });
+}
+
+function paintPicker(){
+  DATES.forEach(d => {
+    const val = myPicks[d.id];
+    const card = document.getElementById("dc-" + d.id);
+    card.className = "datecard" + (val ? " picked-" + val : "");
+    card.querySelectorAll("button[data-d]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.v === val));
+    });
+  });
+}
+
+/* ---------- storage ---------- */
+async function load(){
+  if(!LIVE) return votes;
+  const r = await fetch(API + "/latest", { headers:{ "X-Access-Key": ACCESS_KEY }});
+  if(!r.ok) throw new Error("Couldn't reach the poll (" + r.status + ")");
+  const j = await r.json();
+  votes = (j.record && j.record.votes) || {};
+  return votes;
+}
+
+async function save(){
+  if(!LIVE) return;
+  const r = await fetch(API, {
+    method:"PUT",
+    headers:{ "Content-Type":"application/json", "X-Access-Key": ACCESS_KEY },
+    body: JSON.stringify({ votes })
+  });
+  if(!r.ok) throw new Error("Couldn't save your picks (" + r.status + ")");
+}
+
+/* ---------- submit ---------- */
+async function submit(){
+  const name = $("#name").value.trim();
+  const msg = $("#msg");
+  if(name.length < 2){
+    msg.className = "msg err"; msg.textContent = "Add your name first so we know whose picks these are.";
+    $("#name").focus(); return;
+  }
+  if(!Object.values(myPicks).some(Boolean)){
+    msg.className = "msg err"; msg.textContent = "Mark at least one date before posting.";
+    return;
+  }
+
+  const btn = $("#submit");
+  btn.disabled = true; btn.textContent = "Posting\u2026";
+  msg.className = "msg"; msg.textContent = "";
+
+  try{
+    await load();                       // re-read right before writing so nobody gets clobbered
+    votes[name.toLowerCase()] = {
+      name,
+      guests: Number($("#guests").value),
+      picks: Object.fromEntries(Object.entries(myPicks).filter(([,v]) => v)),
+      at: new Date().toISOString()
+    };
+    await save();
+    renderResults();
+    msg.className = "msg ok";
+    msg.textContent = LIVE
+      ? "Posted. Change your mind anytime \u2014 just come back with the same name."
+      : "Posted to this browser only. Add your JSONBin keys to share results with the team.";
+  }catch(err){
+    msg.className = "msg err";
+    msg.textContent = err.message + " Try again in a second.";
+  }finally{
+    btn.disabled = false; btn.textContent = "Post my picks";
+  }
+}
+
+/* ---------- results ---------- */
+function renderResults(){
+  const people = Object.values(votes);
+  const tally = DATES.map(d => {
+    const yes   = people.filter(p => p.picks[d.id] === "yes");
+    const maybe = people.filter(p => p.picks[d.id] === "maybe");
+    return { ...d, yes, maybe, score: yes.length * 2 + maybe.length };
+  });
+  const best = Math.max(0, ...tally.map(t => t.score));
+
+  $("#tallyhint").textContent = people.length
+    ? people.length + (people.length === 1 ? " person has" : " people have") + " answered."
+    : "Nobody's answered yet. Be the first crab on the table.";
+
+  $("#results").innerHTML = tally.map(t => {
+    const lead = t.score === best && best > 0;
+    const names = [...t.yes.map(p => p.name), ...t.maybe.map(p => p.name + " (maybe)")];
+    return `
+      <div class="result${lead ? " leader" : ""}">
+        <div class="rtop">
+          <div class="rdate">${t.day.slice(0,3)}, ${t.label}${lead ? '<span class="leadtag">Leading</span>' : ""}</div>
+          <div class="rcount">${t.yes.length}<small>in${t.maybe.length ? " &middot; " + t.maybe.length + " maybe" : ""}</small></div>
+        </div>
+        <div class="crabline">
+          ${t.yes.map(() => crab("solid")).join("")}
+          ${t.maybe.map(() => crab("outline")).join("")}
+          ${!t.yes.length && !t.maybe.length ? '<span class="empty">No takers yet</span>' : ""}
+        </div>
+        ${names.length ? `<div class="rnames">${esc(names.join(", "))}</div>` : ""}
+      </div>`;
+  }).join("");
+
+  $("#chips").innerHTML = people.length
+    ? people.map(p => `<span class="chip">${esc(p.name)}${p.guests ? " <b>+" + p.guests + "</b>" : ""}</span>`).join("")
+    : '<span class="chip" style="background:var(--kraft-deep)">Waiting on everybody</span>';
+
+  const heads = people.reduce((n,p) => n + 1 + (p.guests || 0), 0);
+  $("#headcount").textContent = heads ? `${heads} mouths to feed so far.` : "";
+}
+
+/* ---------- boot + polling ---------- */
+async function refresh(){
+  try{ await load(); renderResults(); }
+  catch(err){ $("#tallyhint").textContent = err.message; }
+}
+
+buildPicker();
+renderResults();
+refresh();
+setInterval(() => { if(!document.hidden) refresh(); }, 12000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) refresh(); });
+$("#submit").addEventListener("click", submit);
+</script>
+</body>
+</html>
